@@ -1,0 +1,97 @@
+{
+  "name": "mx13-music-studios-desktop",
+  "productName": "MX13 Music Studios",
+  "version": "1.3.0",
+  "description": "MX13 Music Studios & Distribution — Windows x64 Desktop Application",
+  "author": "Daniel Owings <dan@mx13studios.com>",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:nsis": "electron-builder --win nsis --x64",
+    "dist:msi": "electron-builder --win msi --x64",
+    "dist:portable": "electron-builder --win portable --x64",
+    "dist:all": "electron-builder --win nsis msi portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.mx13.musicstudios",
+    "productName": "MX13 Music Studios",
+    "copyright": "Copyright © 2026 Daniel Owings / MX13",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "renderer",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "backend-bin",
+        "to": "backend-bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MX13 Music Studios",
+      "artifactName": "MX13-Music-Studios-Setup-x64.exe"
+    },
+    "msi": {
+      "oneClick": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MX13 Music Studios",
+      "artifactName": "MX13-Music-Studios-x64.msi"
+    },
+    "portable": {
+      "artifactName": "MX13-Music-Studios-Portable-x64.exe"
+    }
+  },
+  "overrides": {
+    "plist": "5.0.1",
+    "tar": "8.1.12",
+    "minimatch": "11.0.22",
+    "semver": "7.8.6"
+  }
+}
