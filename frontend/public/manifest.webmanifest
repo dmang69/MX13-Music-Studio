@@ -1,0 +1,54 @@
+{
+  "id": "/mx13-music-studios",
+  "name": "MX13 Music Studios & Distribution",
+  "short_name": "MX13 Studios",
+  "description": "Create. Produce. Master. Distribute. Professional AI music production, DAW, video studio, and independent distribution.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#07090E",
+  "theme_color": "#07090E",
+  "categories": ["music", "entertainment", "multimedia", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AI Music Generator",
+      "short_name": "Create Song",
+      "url": "/?workspace=music-generator",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Music Video Studio",
+      "short_name": "Video Studio",
+      "url": "/?workspace=video-studio",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Distribution Centre",
+      "short_name": "Distribute",
+      "url": "/?workspace=distribution",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
